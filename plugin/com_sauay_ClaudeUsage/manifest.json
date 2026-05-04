@@ -1,0 +1,16 @@
+{
+    "version": "1.0.0",
+    "id": "com_sauay_ClaudeUsage",
+    "name": "Claude Usage",
+    "descriptions": {
+        "en_US": "Show Claude.ai usage on Stream Deck"
+    },
+    "short-descriptions": {
+        "en_US": "Claude.ai usage monitor"
+    },
+    "tags": ["Utility"],
+    "minimum-app-version": "1.0.0",
+    "app-version": "1.4.11-beta",
+    "description": "Show Claude.ai usage on Stream Deck",
+    "short-description": "Claude.ai usage monitor"
+}

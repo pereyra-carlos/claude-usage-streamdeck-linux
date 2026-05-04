@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+
+usage.json
+.playwright-session/
+.env
+.venv/
+
+.DS_Store
+.idea/
+.vscode/

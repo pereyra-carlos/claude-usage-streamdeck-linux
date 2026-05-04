@@ -1,0 +1,7 @@
+[Unit]
+Description=Fetch Claude.ai usage data
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/env python3 %h/.local/bin/claude-usage-fetch
+Environment=HOME=%h

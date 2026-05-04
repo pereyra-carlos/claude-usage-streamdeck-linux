@@ -1,0 +1,5 @@
+{
+    "plugin.name": "Claude Usage",
+    "actions.session-usage.name": "Claude Session Usage",
+    "actions.weekly-usage.name": "Claude Weekly Usage"
+}

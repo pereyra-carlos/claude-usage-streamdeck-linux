@@ -1,0 +1,11 @@
+[Unit]
+Description=Fetch Claude.ai usage every 5 minutes
+
+[Timer]
+OnBootSec=30
+OnCalendar=*:0/5
+Persistent=true
+Unit=claude-usage.service
+
+[Install]
+WantedBy=timers.target
