@@ -41,12 +41,33 @@ class WeeklyUsage(ActionBase):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         self.has_configuration = False
+        self._cache = {}
 
     def on_ready(self):
         self._update_display()
 
     def on_tick(self):
         self._update_display()
+
+    def _set_top(self, **kw):
+        if self._cache.get("top") != kw:
+            self.set_top_label(**kw)
+            self._cache["top"] = dict(kw)
+
+    def _set_center(self, **kw):
+        if self._cache.get("center") != kw:
+            self.set_center_label(**kw)
+            self._cache["center"] = dict(kw)
+
+    def _set_bottom(self, **kw):
+        if self._cache.get("bottom") != kw:
+            self.set_bottom_label(**kw)
+            self._cache["bottom"] = dict(kw)
+
+    def _set_bg(self, **kw):
+        if self._cache.get("bg") != kw:
+            self.set_background_color(**kw)
+            self._cache["bg"] = dict(kw)
 
     def _update_display(self):
         try:
@@ -55,9 +76,9 @@ class WeeklyUsage(ActionBase):
             pct = weekly.get("percent", -1)
 
             if pct < 0 or "error" in data:
-                self.set_top_label(text="", font_size=10)
-                self.set_center_label(text="ERR", font_size=20, color=[255, 80, 80, 255])
-                self.set_bottom_label(text="Weekly", font_size=10)
+                self._set_top(text="", font_size=10)
+                self._set_center(text="ERR", font_size=20, color=[255, 80, 80, 255])
+                self._set_bottom(text="Weekly", font_size=10)
                 return
 
             pct = int(pct)
@@ -71,15 +92,15 @@ class WeeklyUsage(ActionBase):
 
             remaining = format_remaining(weekly.get("resets_at"), weekly=True)
 
-            self.set_top_label(text=remaining, font_size=14, color=[180, 180, 180, 255])
-            self.set_center_label(text=f"{pct}%", font_size=24, color=color)
-            self.set_bottom_label(text="Weekly", font_size=10, color=[180, 180, 180, 255])
-            self.set_background_color(color=[30, 30, 40, 255])
+            self._set_top(text=remaining, font_size=14, color=[180, 180, 180, 255])
+            self._set_center(text=f"{pct}%", font_size=24, color=color)
+            self._set_bottom(text="Weekly", font_size=10, color=[180, 180, 180, 255])
+            self._set_bg(color=[30, 30, 40, 255])
 
         except FileNotFoundError:
-            self.set_top_label(text="", font_size=10)
-            self.set_center_label(text="--", font_size=20)
-            self.set_bottom_label(text="Weekly", font_size=10)
+            self._set_top(text="", font_size=10)
+            self._set_center(text="--", font_size=20)
+            self._set_bottom(text="Weekly", font_size=10)
         except Exception as e:
             log.error(f"Claude weekly usage display error: {e}")
-            self.set_center_label(text="ERR", font_size=18)
+            self._set_center(text="ERR", font_size=18)
