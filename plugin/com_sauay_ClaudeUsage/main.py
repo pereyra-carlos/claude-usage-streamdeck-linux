@@ -8,8 +8,8 @@ from src.backend.PluginManager.ActionInputSupport import ActionInputSupport
 
 sys.path.append(os.path.dirname(__file__))
 
-from actions.SessionUsage.SessionUsage_v2 import SessionUsage
-from actions.WeeklyUsage.WeeklyUsage_v2 import WeeklyUsage
+from actions.SessionUsage.SessionUsage_v3 import SessionUsage
+from actions.WeeklyUsage.WeeklyUsage_v3 import WeeklyUsage
 
 
 class ClaudeUsage(PluginBase):
