@@ -11,6 +11,7 @@ from loguru import logger as log
 log.info("=== CLAUDE USAGE Session V3 LOADED ===")
 
 _FORCE_REDRAW_EVERY = 20
+_REPAINT_BG_FIRST_TICKS = 3
 
 _BG_CLAUDE  = [217, 119, 87, 255]   # #d97757 Claude orange
 _BG_ERR     = [80, 30, 20, 255]
@@ -71,6 +72,8 @@ class SessionUsage(ActionBase):
 
     def on_tick(self):
         self._tick_count += 1
+        if self._tick_count <= _REPAINT_BG_FIRST_TICKS:
+            self._cache.pop("bg", None)
         if self._tick_count % _FORCE_REDRAW_EVERY == 0:
             self._cache = {}
         self._safe_update()
